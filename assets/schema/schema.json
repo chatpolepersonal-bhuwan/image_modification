@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Image Transformation Parameters",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "output_extension": {
+      "type": "string",
+      "enum": ["jpg", "jpeg", "png", "webp", "bmp", "tif", "tiff"]
+    },
+    "resize": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "percentage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["width", "height"]
+        },
+        {
+          "required": ["percentage"]
+        }
+      ]
+    },
+    "zoom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["factor"],
+      "properties": {
+        "factor": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brightness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "contrast": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "saturation": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "grayscale": {
+          "type": "boolean"
+        },
+        "invert": {
+          "type": "boolean"
+        }
+      },
+      "minProperties": 1
+    },
+    "blur": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y", "width", "height"],
+            "properties": {
+              "x": {
+                "type": "integer"
+              },
+              "y": {
+                "type": "integer"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content"],
+      "properties": {
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "top-left",
+                "top-center",
+                "top-right",
+                "center-left",
+                "center",
+                "center-right",
+                "bottom-left",
+                "bottom-center",
+                "bottom-right"
+              ]
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "font_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "color": {
+          "type": "string"
+        },
+        "font": {
+          "type": "string"
+        }
+      }
+    },
+    "rotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angle"],
+      "properties": {
+        "angle": {
+          "type": "number"
+        },
+        "expand": {
+          "type": "boolean"
+        }
+      }
+    },
+    "flip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction"],
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["horizontal", "vertical", "both"]
+        }
+      }
+    },
+    "quality": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

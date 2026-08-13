@@ -1,0 +1,50 @@
+{
+  "output_extension": "jpg",
+
+  "resize": {
+    "width": 1280,
+    "height": 720
+  },
+
+  "zoom": {
+    "factor": 1.5
+  },
+
+  "color": {
+    "grayscale": false,
+    "brightness": 1.2,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "invert": false
+  },
+
+  "blur": {
+    "radius": 4,
+    "regions": [
+      {
+        "x": 10,
+        "y": 10,
+        "width": 100,
+        "height": 50
+      }
+    ]
+  },
+
+  "text": {
+    "content": "Confidential",
+    "position": "bottom-right",
+    "font_size": 24,
+    "color": "red"
+  },
+
+  "rotation": {
+    "angle": 45,
+    "expand": true
+  },
+
+  "flip": {
+    "direction": "horizontal"
+  },
+
+  "quality": 85
+}
